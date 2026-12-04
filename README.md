@@ -27,9 +27,42 @@ To implement HASH ALGORITHM
 
 
 ## Program:
+```
+#include <stdio.h>
+#include <string.h>
 
+// Simple Hash Function (DJB2 Algorithm)
+unsigned long generateHash(char *str) {
+    unsigned long hash = 5381;
+    int c;
 
+    while ((c = *str++)) {
+        // hash * 33 + c
+        hash = ((hash << 5) + hash) + c;
+    }
+
+    return hash;
+}
+
+int main() {
+    char message[100];
+
+    printf("Enter the message to hash: ");
+    fgets(message, sizeof(message), stdin);
+    message[strcspn(message, "\n")] = '\0'; // Remove trailing newline
+
+    unsigned long digest = generateHash(message);
+
+    printf("Hash Value (Decimal): %lu\n", digest);
+    printf("Hash Digest (Hex)   : %lx\n", digest);
+
+    return 0;
+}
+
+```
 ## Output:
+
+<img width="908" height="382" alt="Screenshot 2026-12-04 134445" src="https://github.com/user-attachments/assets/7889ae1a-2ae0-46ca-b156-80eafadd2a20" />
 
 ## Result:
 The program is executed successfully.
